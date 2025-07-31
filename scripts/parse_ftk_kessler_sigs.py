@@ -8,9 +8,9 @@ Gary C. Kessler's FTK_sigs_GCK archive.
 import binascii
 import json
 import os
-import xml.etree.ElementTree as ET
 
 import puremagic
+import defusedxml.ElementTree
 
 folder = "FTK_sigs_GCK"
 
@@ -18,7 +18,7 @@ sigs = []
 
 for file in os.listdir(folder):
     if file.endswith(".xml"):
-        tree = ET.parse(os.path.join(folder, file))
+        tree = defusedxml.ElementTree.parse(os.path.join(folder, file))
         root = tree.getroot()
         sig = {}
         for child in root[0]:
